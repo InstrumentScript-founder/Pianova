@@ -306,6 +306,9 @@ const themeSelector = document.getElementById("piano-theme");
 const themes = {
     christmas: ["#16803c", "#c62828", "yellow"],
     winter: ["#bde0fe", "#1d3557", "#ffffff"],
+    spring: ["#ffc0cb", "#90ee90", "#6d597a"],
+    summer: ["#ffd700", "#00bcd4", "#ffffff"],
+    autumn: ["#c65d25", "#702963", "#ffd700"],
     pastel: ["#ffc8dd", "#cdb4db", "#6d597a"],
     gold: ["#d4af37", "#222222", "#ffffff"],
     halloween: ["#ff8c00", "#222222", "#ffffff"],
