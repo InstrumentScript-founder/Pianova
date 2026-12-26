@@ -321,3 +321,27 @@ themeSelector.addEventListener("change", function() {
     document.documentElement.style.setProperty("--black-key-color", colors[1]);
     document.documentElement.style.setProperty("--note-color", colors[2]);
 });
+const whiteColorPicker = document.getElementById("white-key-color");
+const blackColorPicker = document.getElementById("black-key-color");
+const noteColorPicker = document.getElementById("note-color");
+
+whiteColorPicker.addEventListener("input", function() {
+    document.documentElement.style.setProperty(
+        "--white-key-color", whiteColorPicker.value
+    );
+    themeSelector.value = "custom";
+});
+
+blackColorPicker.addEventListener("input", function() {
+    document.documentElement.style.setProperty(
+        "--black-key-color", blackColorPicker.value
+    );
+    themeSelector.value = "custom";
+});
+
+noteColorPicker.addEventListener("input", function() {
+    document.documentElement.style.setProperty(
+        "--note-color", noteColorPicker.value
+    );
+    themeSelector.value = "custom";
+});
