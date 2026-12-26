@@ -133,7 +133,7 @@ piano {
 }
 
 .white-key:hover {
-    background-color: #25a653;
+    filter: brightness(1.15);
 }
 
 
@@ -168,7 +168,7 @@ piano {
     left: 575px;
 }
 .black-key:hover {
-    background-color: #ef4444;
+    filter: brightness(1.15);
 }
 .top-section {
     background: linear-gradient(to bottom, #101827 0%, #101827 25%, #ffffff 100%);
