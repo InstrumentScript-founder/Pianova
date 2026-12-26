@@ -315,8 +315,34 @@ const themes = {
     classic: ["#ffffff", "#000000", "#000000"]
 };
 
+function getCurrentSeason() {
+    const today = new Date();
+    const month = today.getMonth() + 1;
+    const day = today.getDate();
+
+    if ((month === 3 && day >= 20) || month === 4 || month === 5 || (month === 6 && day < 21)) {
+        return "spring";
+    }
+
+    if ((month === 6 && day >= 21) || month === 7 || month === 8 || (month === 9 && day < 22)) {
+        return "summer";
+    }
+
+    if ((month === 9 && day >= 22) || month === 10 || month === 11 || (month === 12 && day < 21)) {
+        return "autumn";
+    }
+
+    return "winter";
+}
+
 themeSelector.addEventListener("change", function() {
-    const colors = themes[themeSelector.value];
+    let selectedTheme = themeSelector.value;
+
+    if (selectedTheme === "seasonal") {
+        selectedTheme = getCurrentSeason();
+    }
+
+    const colors = themes[selectedTheme];
 
     if (!colors) return;
 
@@ -324,6 +350,7 @@ themeSelector.addEventListener("change", function() {
     document.documentElement.style.setProperty("--black-key-color", colors[1]);
     document.documentElement.style.setProperty("--note-color", colors[2]);
 });
+
 const whiteColorPicker = document.getElementById("white-key-color");
 const blackColorPicker = document.getElementById("black-key-color");
 const noteColorPicker = document.getElementById("note-color");
