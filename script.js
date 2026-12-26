@@ -301,3 +301,23 @@ if (insideGroup && translated.length > 0 &&
     document.getElementById("translation-output").textContent =
         translated.join(" ");
 });
+const themeSelector = document.getElementById("piano-theme");
+
+const themes = {
+    christmas: ["#16803c", "#c62828", "yellow"],
+    winter: ["#bde0fe", "#1d3557", "#ffffff"],
+    pastel: ["#ffc8dd", "#cdb4db", "#6d597a"],
+    gold: ["#d4af37", "#222222", "#ffffff"],
+    halloween: ["#ff8c00", "#222222", "#ffffff"],
+    classic: ["#ffffff", "#000000", "#000000"]
+};
+
+themeSelector.addEventListener("change", function() {
+    const colors = themes[themeSelector.value];
+
+    if (!colors) return;
+
+    document.documentElement.style.setProperty("--white-key-color", colors[0]);
+    document.documentElement.style.setProperty("--black-key-color", colors[1]);
+    document.documentElement.style.setProperty("--note-color", colors[2]);
+});

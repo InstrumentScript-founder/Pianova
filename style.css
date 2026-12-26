@@ -1,3 +1,8 @@
+:root {
+    --white-key-color: #16803c;
+    --black-key-color: #c62828;
+    --note-color: yellow;
+}
 body {
     background-color: white;
     color: white;
@@ -87,9 +92,9 @@ piano {
 .white-key {
     width: 85px;
     height: 220px;
-    background-color: #16803c;
+    background-color: var(--white-key-color);
     border: 2px solid black;
-    color: yellow;
+    color: var(--note-color);
     display: flex;
     justify-content: center;
     align-items: flex-end;
@@ -106,8 +111,8 @@ piano {
 .black-key {
     width: 40px;
     height: 110px;
-    background-color: #c62828;
-    color: yellow;
+    background-color: var(--black-key-color);
+    color: var(--note-color);
     position: absolute;
     top: 0;
     z-index: 2;
