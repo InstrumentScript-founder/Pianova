@@ -305,6 +305,10 @@ const themeSelector = document.getElementById("piano-theme");
 
 const themes = {
     christmas: ["#16803c", "#c62828", "yellow"],
+    newyear: ["#000080", "#d4af37", "#ffffff"],
+valentines: ["#ff69b4", "#8b0000", "#ffffff"],
+stpatricks: ["#009b3a", "#006400", "#ffffff"],
+halloween: ["#ff8c00", "#222222", "#ffffff"],
     winter: ["#bde0fe", "#1d3557", "#ffffff"],
     spring: ["#ffc0cb", "#90ee90", "#6d597a"],
     summer: ["#ffd700", "#00bcd4", "#ffffff"],
@@ -312,7 +316,21 @@ const themes = {
     pastel: ["#ffc8dd", "#cdb4db", "#6d597a"],
     gold: ["#d4af37", "#222222", "#ffffff"],
     halloween: ["#ff8c00", "#222222", "#ffffff"],
-    classic: ["#ffffff", "#000000", "#000000"]
+    classic: ["#ffffff", "#000000", "#b4b4b4"]
+};
+const gradientThemes = {
+    christmas: ["#c62828", "#16803c", "#bdd9bf"],
+    winter: ["#1d3557", "#bde0fe", "#eaf4ff"],
+    spring: ["#90ee90", "#ffc0cb", "#f1fff0"],
+    summer: ["#00bcd4", "#ffd700", "#fff8dc"],
+    autumn: ["#702963", "#c65d25", "#f8e8dc"],
+    pastel: ["#cdb4db", "#ffc8dd", "#fceeff"],
+    gold: ["#222222", "#d4af37", "#fff5d6"],
+    halloween: ["#222222", "#ff8c00", "#fff0dc"],
+    classic: ["#000000", "#ffffff", "#ffffff"],
+    newyear: ["#000080", "#d4af37", "#f0f0ff"],
+    valentines: ["#8b0000", "#ff69b4", "#ffeaf2"],
+    stpatricks: ["#006400", "#009b3a", "#e5f5e8"]
 };
 
 function getCurrentSeason() {
@@ -337,7 +355,19 @@ function getCurrentSeason() {
 
 themeSelector.addEventListener("change", function() {
     let selectedTheme = themeSelector.value;
+if (selectedTheme === "creators-choice") {
+    const today = new Date();
+    const month = today.getMonth() + 1;
+    const day = today.getDate();
 
+    selectedTheme = getCurrentSeason();
+
+    if (month === 1 && day <= 15) selectedTheme = "newyear";
+    if (month === 2 && day <= 15) selectedTheme = "valentines";
+    if (month === 3 && day >= 16) selectedTheme = "stpatricks";
+    if (month === 10 && day >= 16) selectedTheme = "halloween";
+    if (month === 12 && day >= 16) selectedTheme = "christmas";
+}
     if (selectedTheme === "seasonal") {
         selectedTheme = getCurrentSeason();
     }
@@ -349,6 +379,13 @@ themeSelector.addEventListener("change", function() {
     document.documentElement.style.setProperty("--white-key-color", colors[0]);
     document.documentElement.style.setProperty("--black-key-color", colors[1]);
     document.documentElement.style.setProperty("--note-color", colors[2]);
+const gradient = gradientThemes[selectedTheme];
+
+if (gradient) {
+    document.documentElement.style.setProperty("--gradient-top", gradient[0]);
+    document.documentElement.style.setProperty("--gradient-middle", gradient[1]);
+    document.documentElement.style.setProperty("--gradient-bottom", gradient[2]);
+}
 });
 
 const whiteColorPicker = document.getElementById("white-key-color");

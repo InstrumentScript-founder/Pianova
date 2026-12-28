@@ -1,10 +1,14 @@
 :root {
+    color-scheme: light;
     --white-key-color: #16803c;
     --black-key-color: #c62828;
     --note-color: yellow;
+    --gradient-top: #101827;
+--gradient-middle: #101827;
+--gradient-bottom: #bdd9bf;
 }
 body {
-    background-color: white;
+    background-color: var( --gradient-bottom);
     color: white;
     font-family: Arial, sans-serif;
     text-align: center;
@@ -171,7 +175,12 @@ piano {
     filter: brightness(1.15);
 }
 .top-section {
-    background: linear-gradient(to bottom, #101827 0%, #101827 25%, #ffffff 100%);
+   background: linear-gradient(
+    to bottom,
+    var(--gradient-top) 0%,
+    var(--gradient-middle) 25%,
+    var(--gradient-bottom) 100%
+);
     padding: 30px;
     position: relative;
     width: 100vw;
@@ -181,7 +190,7 @@ piano {
 }
 
 .bottom-section {
-    background-color: white;
+    background-color: var(--gradient-bottom);
     color: black;
     padding: 30px;
 }
@@ -195,4 +204,7 @@ piano {
 .bottom-section h2,
 .bottom-section p {
     color: black;
+}
+#keyboard {
+    background-color: var(--gradient-bottom);
 }
