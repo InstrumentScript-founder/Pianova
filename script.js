@@ -183,24 +183,43 @@ await new Promise(resolve =>
 }
 
 });
-document.getElementById("piano-keyboard").addEventListener("click", async function(event) {
+const pianoKeyboard = document.getElementById("piano-keyboard");
+const activeNotes = new Map();
+
+pianoKeyboard.addEventListener("pointerdown", async function(event) {
     const key = event.target.closest(".white-key, .black-key");
 
     if (!key || !piano) return;
 
+    event.preventDefault();
     await audioContext.resume();
 
-    const note = key.dataset.note;
+    const note = piano.play(
+        key.dataset.note,
+        audioContext.currentTime,
+        { duration: 30 }
+    );
 
-    piano.play(note, audioContext.currentTime, {
-        duration: 1
-    });
+    activeNotes.set(event.pointerId, note);
 });
-const pianoKeyboard = document.getElementById("piano-keyboard");
+
+function stopPianoNote(event) {
+    const note = activeNotes.get(event.pointerId);
+
+    if (note) {
+        note.stop();
+        activeNotes.delete(event.pointerId);
+    }
+}
+
+pianoKeyboard.addEventListener("pointerup", stopPianoNote);
+pianoKeyboard.addEventListener("pointercancel", stopPianoNote);
+window.addEventListener("pointerup", stopPianoNote);
+window.addEventListener("pointercancel", stopPianoNote);
 
 const pianoNotes = [
     "C", "C#", "D", "D#", "E", "F",
-    "F#", "G", "G#", "A", "A#", "B"
+    "F#", "G", "G#" , "A", "A#", "B"
 ];
 
 let whiteKeyCount = 0;

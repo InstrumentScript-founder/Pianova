@@ -8,7 +8,12 @@
 --gradient-bottom: #bdd9bf;
 }
 body {
-    background-color: var( --gradient-bottom);
+    background: linear-gradient(
+        to bottom,
+        var(--black-key-color),
+        var(--white-key-color)
+    );
+    background-attachment: fixed;
     color: white;
     font-family: Arial, sans-serif;
     text-align: center;
@@ -109,8 +114,7 @@ piano {
     display: flex;
     flex-direction: row;
     flex-wrap: nowrap;
-    position: relative;
-    width: max-content;
+    position: relative; 
 }
 .black-key {
     width: 40px;
@@ -132,8 +136,12 @@ piano {
 }
 .keyboard-scroll {
     width: 100%;
+    min-height: 220px;
     overflow-x: auto;
     box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    padding: 25px 10px;
 }
 
 .white-key:hover {
@@ -175,12 +183,7 @@ piano {
     filter: brightness(1.15);
 }
 .top-section {
-   background: linear-gradient(
-    to bottom,
-    var(--gradient-top) 0%,
-    var(--gradient-middle) 25%,
-    var(--gradient-bottom) 100%
-);
+    background: transparent;
     padding: 30px;
     position: relative;
     width: 100vw;
@@ -190,7 +193,7 @@ piano {
 }
 
 .bottom-section {
-    background-color: var(--gradient-bottom);
+    background-color: transparent;
     color: black;
     padding: 30px;
 }
@@ -206,5 +209,5 @@ piano {
     color: black;
 }
 #keyboard {
-    background-color: var(--gradient-bottom);
+    background-color: transparent
 }
