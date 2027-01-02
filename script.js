@@ -1,4 +1,7 @@
 const audioContext = new AudioContext();
+let stopRequested = false;
+let metronomeTimer = null;
+let activePianoNotes = [];
 
 let piano;
 let pianoReady = false;
@@ -15,6 +18,20 @@ console.log("Play function:", typeof piano.play);
 }).catch(function(error) {
     console.error("Piano failed to load:", error);
 });
+
+function playMetronomeClick(accent = false) {
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+
+    oscillator.frequency.value = accent ? 1200 : 800;
+    gain.gain.value = 0.15;
+
+    oscillator.connect(gain);
+    gain.connect(audioContext.destination);
+
+    oscillator.start();
+    oscillator.stop(audioContext.currentTime + 0.05);
+}
 const noteMap = {
     "1": "C",
     "2": "D",
@@ -30,7 +47,60 @@ const noteMap = {
     "6.5": "A#"
 };
 document.getElementById("play-button").addEventListener("click", async function() {
+    stopRequested = false;
     const code = document.getElementById("piano-code").value.trim();
+    const bpm = Number(document.getElementById("piano-tempo").value);
+
+if (!Number.isFinite(bpm) || bpm < 20 || bpm > 240) {
+    document.getElementById("error-message").textContent =
+        "Tempo must be between 20 and 240 BPM.";
+    return;
+}
+
+const beatDuration = 60000 / bpm;
+const metronomeEnabled =
+    document.getElementById("metronome-toggle").checked;
+
+    const beatsPerMeasure = Number(
+    document.getElementById("time-signature").value
+);
+
+let metronomeBeat = 0;
+
+function startMetronome() {
+    if (!metronomeEnabled) return;
+
+    metronomeBeat = 0;
+
+    tickMetronome();
+    metronomeTimer = setInterval(tickMetronome, beatDuration);
+}
+
+function tickMetronome() {
+    playMetronomeClick(metronomeBeat === 0);
+    metronomeBeat = (metronomeBeat + 1) % beatsPerMeasure;
+}
+
+function stopMetronome() {
+    clearInterval(metronomeTimer);
+    metronomeTimer = null;
+}
+
+document.getElementById("stop-button").addEventListener("click", function() {
+    stopRequested = true;
+    stopMetronome();
+
+    activePianoNotes.forEach(note => {
+        try {
+            note.stop(audioContext.currentTime);
+        } catch (error) {
+            console.log("Note already stopped.");
+        }
+    });
+
+    activePianoNotes = [];
+});
+
     document.getElementById("error-message").textContent = "";
 
     if (!piano) {
@@ -40,6 +110,9 @@ document.getElementById("play-button").addEventListener("click", async function(
 }
 
     await audioContext.resume();
+    startMetronome();
+    console.log("Audio state:", audioContext.state);
+console.log("Piano ready:", pianoReady);
     console.log("Destination:", audioContext.destination);
 console.log("Audio state:", audioContext.state);
 console.log("Piano:", piano);
@@ -72,19 +145,19 @@ const noteNumber = cleanItem.split("'")[0];
         return false;
     }
 
-    if (!noteMap[noteNumber]) {
-        document.getElementById("error-message").textContent =
-            "Invalid note number: " + noteNumber;
-        return false;
-    }
+    const playingNote = piano.play(
+    noteMap[noteNumber] + octave,
+    audioContext.currentTime,
+    { duration: duration / 1000 }
+);
 
-    piano.play(noteMap[noteNumber] + octave, audioContext.currentTime, {
-    duration: duration / 1000
-});
+activePianoNotes.push(playingNote);
 
     return true;
 }
 for (let i = 0; i < notes.length; i++) {
+    if (stopRequested) break;
+
     const item = notes[i];
 
     if (item === "(") {
@@ -128,7 +201,7 @@ for (let i = 0; i < notes.length; i++) {
         }
 
         const sectionDuration =
-            (1000 * (extraBeats + 1)) / groupSections.length;
+    (beatDuration * (extraBeats + 1)) / groupSections.length;
 
         for (const section of groupSections) {
             for (const note of section) {
@@ -156,7 +229,7 @@ for (let i = 0; i < notes.length; i++) {
     }
 
     const underscoreCount = (item.match(/_+$/) || [""])[0].length;
-const adjustedDuration = 1000 / (2 ** underscoreCount);
+const adjustedDuration = beatDuration / (2 ** underscoreCount);
 const cleanItem = item.replace(/_+$/, "");
 
 if (cleanItem === ",") {
@@ -169,7 +242,7 @@ const heldMatch = cleanItem.match(/^(.+?)(-+)\1$/);
 const noteItem = heldMatch ? heldMatch[1] : item;
 const hyphenCount = heldMatch ? heldMatch[2].length : 0;
 
-const noteDuration = 1000 * (hyphenCount + 1);
+const noteDuration = beatDuration * (hyphenCount + 1);
 
 
 
@@ -181,8 +254,9 @@ await new Promise(resolve =>
     setTimeout(resolve, finalDuration)
 );
 }
-
+stopMetronome();
 });
+
 const pianoKeyboard = document.getElementById("piano-keyboard");
 const activeNotes = new Map();
 
@@ -320,6 +394,7 @@ if (insideGroup && translated.length > 0 &&
     document.getElementById("translation-output").textContent =
         translated.join(" ");
 });
+
 const themeSelector = document.getElementById("piano-theme");
 
 const themes = {
